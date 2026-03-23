@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WarWatch Bot Portal</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>WarWatch Bot</h1>
+        <p>Telegram War News AI Bot + Admin Portal</p>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="settings">⚙️ Settings</button>
+        <button class="tab" data-tab="channels">📡 Channels</button>
+        <button class="tab" data-tab="summaries">📋 Summaries</button>
+        <button class="tab" data-tab="search">🔍 Search</button>
+      </nav>
+
+      <main>
+        <section id="settings" class="tab-content active">
+          <div class="card">
+            <h2>Settings</h2>
+            <div class="grid">
+              <label>Telegram Bot Token <input id="telegram_bot_token" type="password" /></label>
+              <label>Your Telegram User ID <input id="telegram_user_id" type="text" /></label>
+              <label>
+                AI Provider
+                <select id="ai_provider">
+                  <option value="groq">Groq</option>
+                  <option value="gemini">Gemini</option>
+                  <option value="ollama">Ollama</option>
+                </select>
+              </label>
+              <label id="ai_api_key_group">AI API Key <input id="ai_api_key" type="password" /></label>
+              <label>AI Model <input id="ai_model" type="text" /></label>
+              <label id="ollama_host_group">Ollama Host URL <input id="ollama_host" type="text" /></label>
+              <label class="switch-row">
+                Auto-notify on new posts
+                <input id="auto_notify" type="checkbox" checked />
+              </label>
+            </div>
+            <div class="actions">
+              <button id="save_settings">Save Settings</button>
+              <button id="test_connection">Test Connection</button>
+            </div>
+            <pre id="settings_status" class="status"></pre>
+          </div>
+        </section>
+
+        <section id="channels" class="tab-content">
+          <div class="card">
+            <h2>Channels</h2>
+            <div class="inline-row">
+              <input id="channel_input" type="text" placeholder="@channelname" />
+              <button id="add_channel">Add Channel</button>
+              <button id="scan_now">Scan All Now</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Channel</th>
+                  <th>Status</th>
+                  <th>Last Scanned</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="channels_table"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="summaries" class="tab-content">
+          <div class="card">
+            <h2>Summaries</h2>
+            <div class="inline-row">
+              <select id="summary_hours">
+                <option value="24">Last 24 hours</option>
+                <option value="48">Last 48 hours</option>
+              </select>
+              <button id="generate_summary">Generate Summary</button>
+            </div>
+            <div id="summaries_list"></div>
+          </div>
+        </section>
+
+        <section id="search" class="tab-content">
+          <div class="card">
+            <h2>Search</h2>
+            <div class="inline-row">
+              <input id="search_query" type="text" placeholder="Keyword (Farsi or English)" />
+              <button id="search_btn">Search</button>
+            </div>
+            <div id="search_summary" class="summary-box"></div>
+            <div id="search_results"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
